@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Painel • Bloom</title>
+
+<link rel="stylesheet" href="dashboard.css">
+
+</head>
+
+<body>
+
+<header class="topo">
+
+<h1>🌷 Painel de Produtos</h1>
+
+<div class="top-buttons">
+
+<a href="catalogo.html" class="btn-catalogo">
+Ver Catálogo
+</a>
+
+<button onclick="logout()">Sair</button>
+
+</div>
+
+</header>
+
+<main class="container">
+
+<section class="form-box">
+
+<h2>Cadastrar Produto</h2>
+
+<input type="text" id="nome" placeholder="Nome do produto">
+
+<select id="categoria">
+<option value="">Categoria</option>
+<option>Perfume</option>
+<option>Skincare</option>
+<option>Maquiagem</option>
+</select>
+
+<input type="number" id="preco" placeholder="Preço atual">
+
+<input type="number" id="precoAntigo" placeholder="Preço antigo (promoção opcional)">
+
+<input type="file" id="imagemFile" accept="image/*">
+
+<!-- CAMPO MOBILE -->
+<input type="text" id="imagemUrl" placeholder="Cole o link da imagem" style="display:none; margin-top:10px;">
+
+<!-- DROP AREA -->
+<div id="drop-area" style="
+border:2px dashed #ccc;
+padding:20px;
+text-align:center;
+border-radius:10px;
+margin-top:10px;
+cursor:pointer;
+">
+
+<p>Arraste, cole ou selecione sua imagem</p>
+
+<img id="preview" style="
+max-width:100%;
+display:none;
+margin-top:10px;
+border-radius:8px;
+">
+
+</div>
+
+<textarea id="descricao" placeholder="Descrição"></textarea>
+
+<label class="promo">
+<input type="checkbox" id="promocao">
+Produto em promoção
+</label>
+
+<button onclick="adicionarProduto()">
+Salvar Produto
+</button>
+
+</section>
+
+<section class="lista">
+
+<h2>Produtos cadastrados</h2>
+
+<div id="lista-produtos"></div>
+
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const { createClient } = supabase
+
+const supabaseClient = createClient(
+"https://oadpynqzoovvzlexvgqc.supabase.co",
+"sb_publishable_FpDFFBkxVQ0EkhInm6-CIA_bDtOcupi"
+)
+
+window.supabase = supabaseClient
+</script>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>

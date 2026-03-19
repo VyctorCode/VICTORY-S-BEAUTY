@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloom - Catalogo</title>
+  <link rel="stylesheet" href="catalogo.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <header class="topo">
+    <h1>Bloom</h1>
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="#promocoes">Promocoes</a>
+      <a href="#perfumes">Perfumes</a>
+      <a href="#cosmeticos">Cosmeticos</a>
+    </nav>
+    
+    <!-- Botao Carrinho -->
+    <button class="btn-carrinho" onclick="abrirCarrinho()">
+      <i class="fa-solid fa-shopping-bag"></i>
+      <span id="contador-carrinho">0</span>
+    </button>
+  </header>
+
+  <section class="banner">
+    <div class="banner-overlay"></div>
+    <div class="banner-texto">
+      <h2>Beleza que floresce</h2>
+      <p>Descubra fragancias e cosmeticos especiais</p>
+      <a href="#promocoes" class="btn-banner">Ver produtos</a>
+    </div>
+  </section>
+
+  <section id="promocoes" class="produtos">
+    <h2>Promocoes</h2>
+    <div id="grid-promocoes" class="grid-produtos"></div>
+  </section>
+
+  <section class="parallax parallax1">
+    <div class="parallax-text">
+      <h2>Perfume e memoria em forma de fragancia</h2>
+      <p>Descubra fragancias que contam sua historia.</p>
+    </div>
+  </section>
+
+  <section id="perfumes" class="produtos">
+    <h2>Perfumes</h2>
+    <div id="grid-perfumes" class="grid-produtos"></div>
+  </section>
+
+  <section class="parallax parallax2">
+    <div class="parallax-text">
+      <h2>Cuidar da pele e um gesto de amor</h2>
+      <p>Cosmeticos feitos para valorizar sua beleza.</p>
+    </div>
+  </section>
+
+  <section id="cosmeticos" class="produtos">
+    <h2>Cosmeticos</h2>
+    <div id="grid-cosmeticos" class="grid-produtos"></div>
+  </section>
+
+  <!-- Modal do Produto -->
+  <div id="modal-produto" class="modal-overlay" onclick="fecharModal(event)">
+    <div class="modal-produto" id="modal-content">
+      <button class="modal-fechar" onclick="fecharModalProduto()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      
+      <div class="modal-imagem">
+        <img id="modal-img" src="" alt="Produto">
+      </div>
+      
+      <div class="modal-info">
+        <span class="modal-categoria" id="modal-categoria"></span>
+        <h2 id="modal-nome"></h2>
+        <p class="modal-descricao" id="modal-descricao"></p>
+        
+        <div class="modal-precos">
+          <span class="modal-preco-antigo" id="modal-preco-antigo"></span>
+          <span class="modal-preco" id="modal-preco"></span>
+        </div>
+        
+        <div class="modal-quantidade">
+          <button onclick="diminuirQtd()"><i class="fa-solid fa-minus"></i></button>
+          <span id="modal-qtd">1</span>
+          <button onclick="aumentarQtd()"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        
+        <button class="btn-adicionar-carrinho" onclick="adicionarAoCarrinho()">
+          <i class="fa-solid fa-cart-plus"></i>
+          Adicionar ao Carrinho
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal do Carrinho -->
+  <div id="modal-carrinho" class="modal-overlay" onclick="fecharCarrinho(event)">
+    <div class="modal-carrinho">
+      <div class="carrinho-header">
+        <h2><i class="fa-solid fa-shopping-bag"></i> Meu Carrinho</h2>
+        <button class="modal-fechar" onclick="fecharCarrinhoModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      
+      <div class="carrinho-itens" id="carrinho-itens">
+        <!-- Itens serao inseridos aqui -->
+      </div>
+      
+      <div class="carrinho-vazio" id="carrinho-vazio">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <p>Seu carrinho esta vazio</p>
+      </div>
+      
+      <div class="carrinho-footer" id="carrinho-footer">
+        <div class="carrinho-total">
+          <span>Total:</span>
+          <span id="carrinho-total-valor">R$ 0,00</span>
+        </div>
+        
+        <div class="forma-pagamento">
+          <p>Forma de Pagamento:</p>
+          <div class="pagamento-opcoes">
+            <label class="pagamento-opcao">
+              <input type="radio" name="pagamento" value="pix" checked>
+              <span><i class="fa-brands fa-pix"></i> PIX</span>
+            </label>
+            <label class="pagamento-opcao">
+              <input type="radio" name="pagamento" value="cartao">
+              <span><i class="fa-solid fa-credit-card"></i> Cartao</span>
+            </label>
+            <label class="pagamento-opcao">
+              <input type="radio" name="pagamento" value="dinheiro">
+              <span><i class="fa-solid fa-money-bill"></i> Dinheiro</span>
+            </label>
+          </div>
+        </div>
+        
+        <button class="btn-finalizar" onclick="finalizarPedido()">
+          <i class="fa-brands fa-whatsapp"></i>
+          Finalizar Pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <a class="whatsapp" href="https://wa.me/5534997064095" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const { createClient } = supabase
+    const supabaseClient = createClient(
+      "https://oadpynqzoovvzlexvgqc.supabase.co",
+      "sb_publishable_FpDFFBkxVQ0EkhInm6-CIA_bDtOcupi"
+    )
+    window.supabase = supabaseClient
+  </script>
+  <script src="catalogo.js"></script>
+
+</body>
+</html>
